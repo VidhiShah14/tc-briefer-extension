@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      /* Pastel Color Palette */
+      --bg: #f8fafc;           /* Very light grey/white */
+      --card: #ffffff;         /* Pure white */
+      --primary: #a78bfa;      /* Soft Pastel Purple */
+      --primary-hover: #8b5cf6;
+      --secondary: #6ee7b7;    /* Pastel Mint Green */
+      --danger: #fda4af;       /* Soft Pastel Red/Pink */
+      --text: #1e293b;         /* Deep Slate for readability */
+      --muted: #94a3b8;        /* Light Slate */
+      --border: #e2e8f0;       /* Soft border color */
+    }
+
+    body {
+      width: 350px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      margin: 0 0 15px 0;
+      color: var(--primary);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .config-box {
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(167, 139, 250, 0.2);
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(167, 139, 250, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #result {
+      margin-top: 20px;
+      background: var(--card);
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      display: none;
+      white-space: pre-wrap;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--secondary); /* Accent line */
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: var(--primary);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    /* Simple subtle animation for the result */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <h2>
+    <img src="Untitled_design__5_-removebg-preview.png" class="header-icon" alt="T&C Briefer Icon">
+    T&C Briefer
+  </h2>
+  
+  <div class="config-box">
+    <label>API Configuration</label>
+    <input type="password" id="apiKey" placeholder="Paste your Gemini key...">
+  </div>
+
+  <button id="scanBtn">Analyze Fine Print</button>
+  
+  <div id="loader" class="loader">✨ Reading the details for you...</div>
+  
+  <div id="result" class="fade-in"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
